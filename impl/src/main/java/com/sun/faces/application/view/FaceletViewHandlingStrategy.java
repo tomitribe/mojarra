@@ -18,7 +18,6 @@ package com.sun.faces.application.view;
 
 import static com.sun.faces.RIConstants.DYNAMIC_COMPONENT;
 import static com.sun.faces.RIConstants.FACELETS_ENCODING_KEY;
-import static com.sun.faces.RIConstants.FLOW_DEFINITION_ID_SUFFIX;
 import static com.sun.faces.config.WebConfiguration.WebContextInitParameter.FaceletsBufferSize;
 import static com.sun.faces.config.WebConfiguration.WebContextInitParameter.FaceletsViewMappings;
 import static com.sun.faces.config.WebConfiguration.WebContextInitParameter.StateSavingMethod;
@@ -949,10 +948,6 @@ public class FaceletViewHandlingStrategy extends ViewHandlingStrategy {
     }
     
     private boolean handlesByPrefixOrSuffix(String viewId) {
-        if (viewId.endsWith(FLOW_DEFINITION_ID_SUFFIX)) {
-            return true;
-        }
-        
        // If there's no extensions array or prefixes array, then assume defaults.  
         // .xhtml extension is handled by the FaceletViewHandler and .jsp will be handled by
        // the JSP view handler
@@ -2241,10 +2236,6 @@ public class FaceletViewHandlingStrategy extends ViewHandlingStrategy {
     
     private String getConfiguredSuffix(String viewId) {
         if (viewId != null) {
-            
-            if (viewId.endsWith(FLOW_DEFINITION_ID_SUFFIX)) {
-                return FLOW_DEFINITION_ID_SUFFIX;
-            }
             
            // If there's no extensions array or prefixes array, then
            // assume defaults.  .xhtml extension is handled by
